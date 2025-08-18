@@ -3,6 +3,9 @@ import react from 'react';
 import '../hojas-de-estilo/Testimonio.css';
 
 //Definir componente funcional que retorna un elemento jsx(combinacion HTML con JS)
+
+
+/* Componente Testimonio con el contenido quemado
 function Testimonio(){
   return(
     <div className='contenedor-testimonio'>
@@ -16,7 +19,24 @@ function Testimonio(){
       </div>
     </div>
   );
+}*/
+
+//Componente testimonio con props
+function Testimonio(props){
+  return(
+    <div className='contenedor-testimonio'>
+      <img 
+        className='imagen-testimonio'
+        src={require(`../imagenes/testimonio-${props.imagen}.jpg`)} alt='goku'/>
+      <div className='contenedor-texto-testimonio'>
+        <p className='nombre-testimonio'><strong>{props.nombre}</strong> en {props.pais}</p>
+        <p className='cargo-testimonio'>{props.cargo} en  <strong>{props.empresa}</strong></p>
+        <p className='texto-testimonio'>{props.testimonio}</p>
+      </div>
+    </div>
+  );
 }
+
 
 //exportar por defecto
 export default Testimonio;
